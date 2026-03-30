@@ -17,6 +17,7 @@
 
 """Starter script for Cinder OS API."""
 
+import atexit
 import logging as python_logging
 import sys
 
@@ -39,6 +40,7 @@ from cinder import i18n  # noqa
 i18n.enable_lazy()
 # Need to register global_opts
 from cinder.common import config
+from cinder.common import tracing
 from cinder import coordination
 from cinder import objects
 from cinder import rpc
@@ -58,6 +60,9 @@ def main() -> None:
     logging.setup(CONF, "cinder")
     python_logging.captureWarnings(True)
     utils.monkey_patch()
+
+    tracing.init_tracing()
+    atexit.register(tracing.shutdown_tracing)
 
     gmr.TextGuruMeditation.setup_autorun(version, conf=CONF)
 

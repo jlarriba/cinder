@@ -28,6 +28,7 @@ i18n.enable_lazy()
 # Need to register global_opts
 from cinder.common import config
 from cinder.common import constants
+from cinder.common import tracing
 from cinder import coordination
 from cinder import rpc
 from cinder import service
@@ -52,6 +53,7 @@ def initialize_application():
     coordination.COORDINATOR.start()
 
     rpc.init(CONF)
+    tracing.init_tracing()
     service.setup_profiler(constants.API_BINARY, CONF.host)
 
     return wsgi.Loader(CONF).load_app(name='osapi_volume')

@@ -45,6 +45,7 @@ from cinder.backup import manager as cinder_backup_manager
 from cinder.cmd import backup as cinder_cmd_backup
 from cinder.cmd import volume as cinder_cmd_volume
 from cinder.common import config as cinder_common_config
+from cinder.common import tracing as cinder_common_tracing
 import cinder.compute
 from cinder.compute import nova as cinder_compute_nova
 from cinder import context as cinder_context
@@ -467,5 +468,9 @@ def list_opts():
                 cinder_compute_nova.nova_opts,
                 cinder_compute_nova.nova_session_opts,
                 cinder_compute_nova.nova_auth_opts,
+            )),
+        ('tracing',
+            itertools.chain(
+                cinder_common_tracing.tracing_opts,
             )),
     ]
